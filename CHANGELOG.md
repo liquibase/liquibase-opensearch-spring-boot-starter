@@ -7,6 +7,15 @@ This project follows the Spring Boot release cycle and thus does *not* adhere to
 
 ## [Unreleased] - ReleaseDate
 
+## [1.2.0] - 2026-12-22
+
+This version is compatible with Spring Boot 4.2.x.
+
+### Changed
+
+* Updated to Spring Boot 4.2.1
+* Updated to `spring-data-opensearch:3.2.0`
+
 ## [1.1.3] - 2026-12-22
 
 This version is compatible with Spring Boot 4.1.x.
@@ -116,7 +125,8 @@ This version is compatible with Spring Boot 3.5.x.
 * Updated to `spring-data-opensearch` v2 & `opensearch-java` v3 - this is a breaking change for consumers!
   * Require JDK 21 as a minimum due to this update
 
-[Unreleased]: https://github.com/liquibase/liquibase-opensearch-spring-boot-starter/compare/v1.1.3...HEAD
+[Unreleased]: https://github.com/liquibase/liquibase-opensearch-spring-boot-starter/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/liquibase/liquibase-opensearch-spring-boot-starter/compare/v1.1.3...v1.2.0
 [1.1.3]: https://github.com/liquibase/liquibase-opensearch-spring-boot-starter/compare/v1.1.2...v1.1.3
 [1.1.2]: https://github.com/liquibase/liquibase-opensearch-spring-boot-starter/compare/v1.1.1...v1.1.2
 [1.1.1]: https://github.com/liquibase/liquibase-opensearch-spring-boot-starter/compare/v1.1.0...v1.1.1
