@@ -7,6 +7,8 @@ This project follows the Spring Boot release cycle and thus does *not* adhere to
 
 ## [Unreleased] - ReleaseDate
 
+This version is compatible with Spring Boot 4.1.x.
+
 ### Added
 
 * Beans annotated with `@DependsOnDatabaseInitialization` are now only created after the migration has run
@@ -15,6 +17,7 @@ This project follows the Spring Boot release cycle and thus does *not* adhere to
 
 ### Changed
 
+* Updated to Spring Boot 4.1.4
 * No longer depends on `spring-boot-starter-liquibase`, which pulled in JDBC dependencies (incl. HikariCP). If your
   application needs them, declare them explicitly. `spring.liquibase.analytics-enabled` and
   `spring.liquibase.license-key` are still supported
