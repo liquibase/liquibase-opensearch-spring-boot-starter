@@ -5,16 +5,20 @@ import liquibase.UpdateSummaryOutputEnum;
 import liquibase.analytics.configuration.AnalyticsArgs;
 import liquibase.changelog.ChangeLogParameters;
 import liquibase.command.CommandScope;
+import liquibase.command.core.ClearChecksumsCommandStep;
 import liquibase.command.core.UpdateCommandStep;
+import liquibase.command.core.UpdateToTagCommandStep;
 import liquibase.command.core.helpers.DatabaseChangelogCommandStep;
 import liquibase.command.core.helpers.DbUrlConnectionArgumentsCommandStep;
 import liquibase.command.core.helpers.ShowSummaryArgument;
+import liquibase.exception.CommandExecutionException;
 import liquibase.ext.opensearch.database.OpenSearchConnection;
 import liquibase.ext.opensearch.database.OpenSearchLiquibaseDatabase;
 import liquibase.integration.IntegrationDetails;
 import liquibase.logging.Logger;
 import org.opensearch.client.opensearch.OpenSearchClient;
 import org.springframework.beans.factory.InitializingBean;
+import org.springframework.util.StringUtils;
 
 import java.util.HashMap;
 
@@ -77,19 +81,36 @@ public class SpringLiquibaseOpenSearch implements InitializingBean {
                             properties.parameters().forEach(changeLogParameters::set);
                         }
 
-                        new CommandScope(UpdateCommandStep.COMMAND_NAME)
+                        if (properties.clearChecksums()) {
+                            new CommandScope(ClearChecksumsCommandStep.COMMAND_NAME)
+                                    .addArgumentValue(DbUrlConnectionArgumentsCommandStep.DATABASE_ARG, database)
+                                    .execute();
+                        }
+
+                        createUpdateCommand()
                                 .addArgumentValue(ShowSummaryArgument.SHOW_SUMMARY_OUTPUT, UpdateSummaryOutputEnum.LOG)
                                 .addArgumentValue(DbUrlConnectionArgumentsCommandStep.DATABASE_ARG, database)
-                                .addArgumentValue(UpdateCommandStep.CHANGELOG_FILE_ARG, properties.changelogFile())
                                 .addArgumentValue(DatabaseChangelogCommandStep.CHANGELOG_PARAMETERS, changeLogParameters)
-                                .addArgumentValue(UpdateCommandStep.CONTEXTS_ARG, properties.contexts())
-                                .addArgumentValue(UpdateCommandStep.LABEL_FILTER_ARG, properties.labelFilterArgs())
                                 .execute();
                     } finally {
                         // also closes the connection, but not the OpenSearch client (which is not owned by it)
                         database.close();
                     }
                 });
+    }
+
+    private CommandScope createUpdateCommand() throws CommandExecutionException {
+        if (StringUtils.hasText(properties.tag())) {
+            return new CommandScope(UpdateToTagCommandStep.COMMAND_NAME)
+                    .addArgumentValue(UpdateToTagCommandStep.TAG_ARG, properties.tag())
+                    .addArgumentValue(UpdateToTagCommandStep.CHANGELOG_FILE_ARG, properties.changelogFile())
+                    .addArgumentValue(UpdateToTagCommandStep.CONTEXTS_ARG, properties.contexts())
+                    .addArgumentValue(UpdateToTagCommandStep.LABEL_FILTER_ARG, properties.labelFilterArgs());
+        }
+        return new CommandScope(UpdateCommandStep.COMMAND_NAME)
+                .addArgumentValue(UpdateCommandStep.CHANGELOG_FILE_ARG, properties.changelogFile())
+                .addArgumentValue(UpdateCommandStep.CONTEXTS_ARG, properties.contexts())
+                .addArgumentValue(UpdateCommandStep.LABEL_FILTER_ARG, properties.labelFilterArgs());
     }
 
 }

@@ -14,6 +14,10 @@ This version is compatible with Spring Boot 4.1.x.
 * Beans annotated with `@DependsOnDatabaseInitialization` are now only created after the migration has run
 * `spring.liquibase.ui-service` is now supported (as in the standard Liquibase Spring Boot integration). This replaces
   the non-configurable field `SpringLiquibaseOpenSearch#uiService` (and its getter)
+* `opensearch.liquibase.tag`: only apply the changelog up to the given tag (same as `spring.liquibase.tag` in the
+  standard Liquibase Spring Boot integration)
+* `opensearch.liquibase.clear-checksums`: clear all stored checksums before the update, so that they are recalculated
+  (same as `spring.liquibase.clear-checksums` in the standard Liquibase Spring Boot integration)
 
 ### Changed
 
