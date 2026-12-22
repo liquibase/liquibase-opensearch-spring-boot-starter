@@ -7,6 +7,13 @@ This project follows the Spring Boot release cycle and thus does *not* adhere to
 
 ## [Unreleased] - ReleaseDate
 
+This version is compatible with Spring Boot 4.2.x.
+
+### Changed
+
+* Updated to Spring Boot 4.2.1
+* Updated to `spring-data-opensearch:3.2.0`
+
 ## [1.1.3] - 2026-12-22
 
 This version is compatible with Spring Boot 4.1.x.
