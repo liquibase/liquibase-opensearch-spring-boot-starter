@@ -63,6 +63,8 @@ The following properties are specific to this integration (see the [properties r
 | `opensearch.liquibase.contexts`                       | -                                       | Context filter to be used.                                                                                            |
 | `opensearch.liquibase.parameters.*`                   | -                                       | Changelog parameters.                                                                                                 |
 | `opensearch.liquibase.label-filter-args`              | -                                       | Label filter to be used.                                                                                              |
+| `opensearch.liquibase.tag`                            | -                                       | Tag up to which (inclusive) the changelog is applied. If not set, the whole changelog is applied.                     |
+| `opensearch.liquibase.clear-checksums`                | `false`                                 | Whether to clear all stored checksums before the update, so that they are recalculated.                               |
 | `opensearch.liquibase.database-change-log-index`      | `databasechangelog`                     | Name of the OpenSearch index in which the Liquibase changelog is stored.                                              |
 | `opensearch.liquibase.database-change-log-lock-index` | `databasechangeloglock`                 | Name of the OpenSearch index in which the Liquibase changelog lock is stored.                                         |
 

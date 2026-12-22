@@ -65,6 +65,8 @@ class LiquibaseOpenSearchAutoConfigurationTest {
             assertThat(properties.contexts()).isNull();
             assertThat(properties.parameters()).isNull();
             assertThat(properties.labelFilterArgs()).isNull();
+            assertThat(properties.tag()).isNull();
+            assertThat(properties.clearChecksums()).isFalse();
             assertThat(properties.databaseChangeLogIndex()).isEqualTo("databasechangelog");
             assertThat(properties.databaseChangeLogLockIndex()).isEqualTo("databasechangeloglock");
         });
@@ -86,6 +88,8 @@ class LiquibaseOpenSearchAutoConfigurationTest {
                         "opensearch.liquibase.parameters.param1=value1",
                         "opensearch.liquibase.parameters.param2=value2",
                         "opensearch.liquibase.label-filter-args=label1 and !label2",
+                        "opensearch.liquibase.tag=v1",
+                        "opensearch.liquibase.clear-checksums=true",
                         "opensearch.liquibase.database-change-log-index=customchangelog",
                         "opensearch.liquibase.database-change-log-lock-index=customchangeloglock")
                 .run(context -> {
@@ -95,6 +99,8 @@ class LiquibaseOpenSearchAutoConfigurationTest {
                     assertThat(properties.contexts()).isEqualTo("ctx1,ctx2");
                     assertThat(properties.parameters()).isEqualTo(Map.of("param1", "value1", "param2", "value2"));
                     assertThat(properties.labelFilterArgs()).isEqualTo("label1 and !label2");
+                    assertThat(properties.tag()).isEqualTo("v1");
+                    assertThat(properties.clearChecksums()).isTrue();
                     assertThat(properties.databaseChangeLogIndex()).isEqualTo("customchangelog");
                     assertThat(properties.databaseChangeLogLockIndex()).isEqualTo("customchangeloglock");
                 });
