@@ -7,6 +7,8 @@ This project follows the Spring Boot release cycle and thus does *not* adhere to
 
 ## [Unreleased] - ReleaseDate
 
+This version is compatible with Spring Boot 4.1.x.
+
 ### Added
 
 * Beans annotated with `@DependsOnDatabaseInitialization` are now only created after the migration has run
@@ -15,6 +17,18 @@ This project follows the Spring Boot release cycle and thus does *not* adhere to
 
 ### Changed
 
+* Updated to Spring Boot 4.1.4
+* Updated to Liquibase 5.0.5
+* Updated to `spring-data-opensearch:3.1.5`
+* Updated to `opensearch-java:3.11.1`
+* Updated to `liquibase-opensearch:2.2.0`. Notable changes for users of this starter (see its
+  [changelog](https://github.com/liquibase/liquibase-opensearch/blob/v2.2.0/CHANGELOG.md) for all changes):
+  * New `httpCheck` precondition, which checks the response of an HTTP request against OpenSearch
+  * `httpRequest` is now validated more strictly, before any changeset runs: `method` must be `POST`, `PUT`, `DELETE` or
+    `PATCH` (case-sensitive) and `path` must start with a `/`. Changesets which have already been executed are not
+    affected (unless they are `runAlways`/`runOnChange`)
+  * Fixed rollbacks and checksum updates (e.g. the first update after clearing the checksums) of changesets with a
+    `logicalFilePath` which Liquibase normalises (e.g. one containing `./`)
 * No longer depends on `spring-boot-starter-liquibase`, which pulled in JDBC dependencies (incl. HikariCP). If your
   application needs them, declare them explicitly. `spring.liquibase.analytics-enabled` and
   `spring.liquibase.license-key` are still supported
