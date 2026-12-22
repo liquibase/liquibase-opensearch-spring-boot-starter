@@ -20,6 +20,7 @@ This version is compatible with Spring Boot 4.1.x.
 * Updated to Spring Boot 4.1.4
 * Updated to Liquibase 5.0.5
 * Updated to `spring-data-opensearch:3.1.5`
+* Updated to `opensearch-java:3.11.1`
 * No longer depends on `spring-boot-starter-liquibase`, which pulled in JDBC dependencies (incl. HikariCP). If your
   application needs them, declare them explicitly. `spring.liquibase.analytics-enabled` and
   `spring.liquibase.license-key` are still supported
