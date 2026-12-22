@@ -14,3 +14,10 @@ updates:
       interval: "daily"
     labels:
       - sdou
+    ignore:
+      # each release line is tied to a Spring Boot minor version (see the README), so moving to a new one must be a
+      # deliberate decision. the minor versions of spring-data-opensearch follow those of Spring Boot.
+      - dependency-name: "org.springframework.boot:*"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: "org.opensearch.client:spring-data-opensearch*"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
